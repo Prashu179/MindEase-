@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Register</title>
+    <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="container" id="container">
+
+        <!-- Sign Up Form -->
+        <div class="form-container sign-up-container">
+            <form id="signUpForm">
+                <h1>Create Account</h1>
+                <p class="para4">Start your journey with us</p>
+                
+                <label for="inpt1" class="visually-hidden">Name</label>
+                <input type="text" placeholder="Name" id="inpt1" required />
+
+                <label for="inpt2" class="visually-hidden">Email</label>
+                <input type="email" placeholder="Email" id="inpt2" required />
+
+                <label for="inpt3" class="visually-hidden">Password</label>
+                <input type="password" placeholder="Password" id="inpt3" required minlength="6" />
+
+                <button type="submit" class="button1">Sign Up</button>
+
+                <div class="mobile-switch-links">
+                    <a id="signInMobile">Already have an account? Sign In</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sign In Form -->
+        <div class="form-container sign-in-container">
+            <form id="signInForm">
+                <h1>Sign In</h1>
+                <p class="para4">Welcome back!</p>
+                
+                <label for="inpt-email-login" class="visually-hidden">Email</label>
+                <input type="email" placeholder="Email" id="inpt-email-login" required />
+
+                <label for="inpt-pass-login" class="visually-hidden">Password</label>
+                <input type="password" placeholder="Password" id="inpt-pass-login" required />
+
+                <a href="#">Forgot your password?</a>
+                <button type="submit" class="button1">Sign In</button>
+
+                <div class="mobile-switch-links">
+                    <a id="signUpMobile">Don't have an account? Sign Up</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Overlay Section -->
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>Welcome Back!</h1>
+                    <p>Enter your personal details to use the site</p>
+                    <button class="button" id="signIn">Sign In</button>
+                </div>
+
+                <div class="overlay-panel overlay-right">
+                    <h1>Hello, Friend!</h1>
+                    <p>Don't have an account? Start your journey with us.</p>
+                    <button class="button" id="signUp">Sign Up</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script type="module" src="Login.js"></script>
+</body>
+</html>

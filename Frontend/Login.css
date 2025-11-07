@@ -1,0 +1,299 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #e8f0ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+h1 {
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+
+a {
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 15px 0;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 750px;
+    min-height: 520px;
+    width: 90%;
+    margin: 50px auto;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 40px;
+    transition: all 0.6s ease-in-out;
+}
+
+.sign-up-container {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+.sign-in-container {
+    left: 0;
+    width: 50%;
+    opacity: 1;
+    z-index: 2;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+form input {
+    margin-top: 15px;
+    font-size: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #bdc3c7;
+    width: 100%;
+    transition: border-color 0.3s ease;
+}
+form input:focus {
+    border-color: darkslateblue;
+    outline: none;
+    box-shadow: 0 0 5px rgba(65, 105, 225, 0.3);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.button, .button1 {
+    padding: 12px 50px;
+    border-radius: 25px;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    border: none;
+    color: white;
+}
+.button {
+    background: transparent;
+    border: 1px solid white;
+}
+.button1 {
+    background-color: darkslateblue;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.button:hover, .button1:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.button:active, .button1:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+.overlay {
+    background: linear-gradient(135deg, #7b4397, #dc2430);
+    position: relative;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+    border-radius: 0 12px 12px 0;
+}
+
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 40px;
+    color: white;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+.overlay-panel h1 {
+    color: white;
+}
+.overlay-panel p {
+    color: white;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.overlay-left {
+    transform: translateX(-20%);
+    border-radius: 0 12px 12px 0;
+}
+.overlay-right {
+    right: 0;
+    transform: translateX(0);
+    border-radius: 0 12px 12px 0;
+}
+
+.container.right-panel-active .sign-in-container {
+    transform: translateX(100%);
+    opacity: 0;
+    z-index: 1;
+}
+.container.right-panel-active .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    animation: show 0.6s;
+}
+.container.right-panel-active .overlay-container {
+    transform: translateX(-100%);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.container.right-panel-active .overlay {
+    transform: translateX(50%);
+    border-radius: 12px 0 0 12px;
+}
+.container.right-panel-active .overlay-left {
+    transform: translateX(0);
+    border-radius: 12px 0 0 12px;
+}
+.container.right-panel-active .overlay-right {
+    transform: translateX(20%);
+    border-radius: 12px 0 0 12px;
+}
+
+@keyframes show {
+    0%, 49.99% { opacity: 0; z-index: 1; }
+    50%, 100% { opacity: 1; z-index: 5; }
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    background-color: #28a745;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    font-weight: 500;
+}
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.notification.error {
+    background-color: #dc3545;
+}
+
+@media (max-width: 768px) {
+    .container {
+        min-height: 600px;
+    }
+    .form-container {
+        width: 100%;
+        padding: 0 20px;
+    }
+    .sign-in-container {
+        z-index: 2;
+        opacity: 1;
+    }
+    .sign-up-container {
+        z-index: 1;
+        opacity: 0;
+    }
+    .overlay-container {
+        display: none;
+    }
+    .container.right-panel-active .sign-in-container {
+        transform: none;
+        opacity: 0;
+        z-index: 1;
+    }
+    .container.right-panel-active .sign-up-container {
+        transform: none;
+        opacity: 1;
+        z-index: 5;
+    }
+    .mobile-switch-links {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+    }
+    .mobile-switch-links a {
+        color: darkslateblue;
+        font-weight: 500;
+        cursor: pointer;
+    }
+}
+.mobile-switch-links {
+    display: none;
+}
